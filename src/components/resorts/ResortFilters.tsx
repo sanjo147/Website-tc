@@ -4,15 +4,10 @@ import Form from "next/form";
 import Link from "next/link";
 import { useState } from "react";
 import { ROOM_CATEGORY_LABELS } from "@/lib/format";
+import { PRICE_BANDS } from "@/lib/price-bands";
 import type { AmenityRow, RoomCategory } from "@/types/database";
 import type { ResortFilters as Filters } from "@/types/resort";
 
-export const PRICE_BANDS = [
-  { value: "0-3000", label: "Under ₹3,000" },
-  { value: "3000-6000", label: "₹3,000 – ₹6,000" },
-  { value: "6000-10000", label: "₹6,000 – ₹10,000" },
-  { value: "10000-", label: "Above ₹10,000" },
-];
 
 /**
  * Filters are a plain GET form: every choice is in the URL, so results can be

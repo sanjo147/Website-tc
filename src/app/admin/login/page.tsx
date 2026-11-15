@@ -12,7 +12,7 @@ export default async function AdminLoginPage() {
   return (
     <main className="flex min-h-svh items-center justify-center bg-forest-900 px-5 py-16">
       <div className="w-full max-w-sm bg-ivory p-8">
-        <p className="font-display text-2xl font-semibold tracking-[0.18em] text-forest-900">TRIKOR</p>
+        <p className="font-display text-2xl font-semibold tracking-[0.18em] text-forest-900">VAYORA</p>
         <h1 className="mt-6 text-3xl text-forest-900">Admin sign in</h1>
         <div className="mt-6">
           {isSupabaseConfigured() ? (

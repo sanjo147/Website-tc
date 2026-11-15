@@ -7,7 +7,7 @@ import { reasons } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "Trikor Ventures is a tourism and resort-booking business focused on Wayanad, Kerala.",
+  description: "VAYORA is a tourism and resort-booking business focused on Wayanad, Kerala.",
 };
 
 export default function AboutPage() {
@@ -16,7 +16,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About us"
         title="A travel company with one place at heart."
-        intro="Trikor Ventures is a tourism and resort-booking business focused on Wayanad, Kerala."
+        intro="VAYORA is a tourism and resort-booking business focused on Wayanad, Kerala."
       />
       <section className="py-16 sm:py-24">
         <Container className="grid items-center gap-14 lg:grid-cols-2">

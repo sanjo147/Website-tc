@@ -9,8 +9,8 @@ export function Footer({ whatsappHref }: { whatsappHref: string | null }) {
     <footer className="bg-forest-950 text-ivory/80">
       <Container wide className="grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div>
-          <p className="font-display text-3xl font-semibold tracking-[0.18em] text-ivory">TRIKOR</p>
-          <p className="mt-1 text-[0.625rem] tracking-[0.46em] text-ivory/70">VENTURES</p>
+          <p className="font-display text-3xl font-semibold tracking-[0.18em] text-ivory">VAYORA</p>
+          <p className="mt-1 text-[0.625rem] tracking-[0.46em] text-ivory/70">WAYANAD</p>
           <p className="mt-6 max-w-xs text-sm leading-relaxed">
             Resort stays, curated tour packages and local experiences in Wayanad, Kerala.
           </p>

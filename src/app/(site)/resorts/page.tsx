@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ResortCard } from "@/components/resorts/ResortCard";
-import { PRICE_BANDS, ResortFilters } from "@/components/resorts/ResortFilters";
+import { ResortFilters } from "@/components/resorts/ResortFilters";
+import { PRICE_BANDS } from "@/lib/price-bands";
 import { ButtonLink } from "@/components/shared/Button";
 import { Container } from "@/components/shared/Container";
 import { DatabaseNotice, Notice } from "@/components/shared/Notice";

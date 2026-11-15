@@ -11,7 +11,7 @@ export function MediaImage({
   alt,
   sizes,
   priority = false,
-  seed = "trikor",
+  seed = "vayora",
   className = "",
 }: {
   path: string | null | undefined;

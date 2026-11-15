@@ -26,7 +26,7 @@ export function Intro() {
     <section className="py-24 sm:py-32">
       <Container className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
         <div>
-          <p className="eyebrow mb-5 text-olive-600">Welcome to Trikor Ventures</p>
+          <p className="eyebrow mb-5 text-olive-600">Welcome to VAYORA</p>
           <h2 className="text-4xl text-forest-900 sm:text-[3.25rem]">
             Wayanad, at the pace it was meant to be seen.
           </h2>
@@ -36,12 +36,12 @@ export function Intro() {
               belongs to elephants. Wayanad is one of Kerala&rsquo;s most beautiful places to slow down.
             </p>
             <p>
-              Trikor Ventures brings together resort stays, curated tour packages and local experiences across
+              VAYORA brings together resort stays, curated tour packages and local experiences across
               the district – so planning your time here is simple, clear and personal.
             </p>
           </div>
           <div className="mt-9">
-            <TextLink href="/about">About Trikor Ventures</TextLink>
+            <TextLink href="/about">About VAYORA</TextLink>
           </div>
         </div>
         <div className="relative aspect-[4/5] overflow-hidden bg-beige-100 sm:aspect-[5/4] lg:aspect-[4/5]">
@@ -221,7 +221,7 @@ export function WhyChoose() {
   return (
     <section className="py-24 sm:py-28">
       <Container wide>
-        <SectionHeading eyebrow="Why Trikor Ventures" title="Travel planned with care." />
+        <SectionHeading eyebrow="Why VAYORA" title="Travel planned with care." />
         <dl className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
           {reasons.map((reason, i) => (
             <div key={reason.title} className="border-t border-forest-800 pt-6">

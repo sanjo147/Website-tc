@@ -8,7 +8,7 @@ import { whatsappChatUrl } from "@/lib/whatsapp/message";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Send an enquiry to Trikor Ventures about stays, tour packages and experiences in Wayanad.",
+  description: "Send an enquiry to VAYORA about stays, tour packages and experiences in Wayanad.",
 };
 
 export default function ContactPage() {

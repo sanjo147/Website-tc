@@ -32,8 +32,8 @@ export function Header({ whatsappHref }: { whatsappHref: string | null }) {
     >
       <div className="mx-auto flex h-18 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" className="flex flex-col leading-none" aria-label={`${siteConfig.name} – home`}>
-          <span className="font-display text-2xl font-semibold tracking-[0.18em]">TRIKOR</span>
-          <span className="mt-1 text-[0.5625rem] font-medium tracking-[0.46em] opacity-80">VENTURES</span>
+          <span className="font-display text-2xl font-semibold tracking-[0.18em]">VAYORA</span>
+          <span className="mt-1 text-[0.5625rem] font-medium tracking-[0.46em] opacity-80">WAYANAD</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">

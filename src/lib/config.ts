@@ -3,8 +3,8 @@
  * from environment variables (see .env.example). Nothing here is secret.
  */
 export const siteConfig = {
-  name: "Trikor Ventures",
-  shortName: "Trikor",
+  name: "VAYORA",
+  shortName: "Vayora",
   description:
     "Resort stays, curated tour packages and local experiences in Wayanad, Kerala.",
   /** Digits only, with country code, e.g. 919876543210. Empty until configured. */

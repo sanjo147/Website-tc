@@ -1,52 +1,93 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/shared/Button";
 import { Container } from "@/components/shared/Container";
-import { ArrowRight } from "@/components/shared/Icons";
-import { LandscapeArt } from "@/components/shared/LandscapeArt";
 import { DatabaseNotice, Notice } from "@/components/shared/Notice";
+import { Photo } from "@/components/shared/Photo";
+import { formatINR } from "@/lib/format";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { GeneralEnquiryForm } from "@/components/booking/GeneralEnquiryForm";
 import { ResortCard } from "@/components/resorts/ResortCard";
-import { accommodationTypes, destinations, destinationsNote, experiences, packages, reasons } from "@/content/site";
+import { HorizontalGallery } from "@/components/motion/HorizontalGallery";
+import { Parallax } from "@/components/motion/Parallax";
+import {
+  accommodationTypes, destinations, destinationsNote, experiences, honeymoonPackages, packages, quoteTopic,
+} from "@/content/site";
 import type { TestimonialRow } from "@/types/database";
 import type { ResortListItem, ServiceResult } from "@/types/resort";
 
-const TextLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
+const TextLink = ({ href, children, light = false }: { href: string; children: React.ReactNode; light?: boolean }) => (
   <Link
     href={href}
-    className="inline-flex items-center gap-2 border-b border-forest-800 pb-1 text-sm font-medium tracking-wide text-forest-900 hover:border-olive-600 hover:text-olive-700"
+    className={`link-underline inline-block pb-1 text-sm font-medium tracking-wide ${light ? "text-ivory" : "text-forest-900"}`}
   >
-    {children} <ArrowRight />
+    {children}
   </Link>
 );
 
-/* 2 ─ Introduction */
-export function Intro() {
+/** "Private cottages" reads as "private cottages" mid-sentence; "A-frame" keeps its capital. */
+const midSentence = (title: string) => (title.startsWith("A-") ? title : title[0].toLowerCase() + title.slice(1));
+
+/* 2 ─ Tour packages: the main product, priced and one click from an itinerary */
+export function PackagesShowcase() {
   return (
     <section className="py-24 sm:py-32">
-      <Container className="grid items-center gap-14 lg:grid-cols-[1.05fr_1fr]">
-        <div>
-          <p className="eyebrow mb-5 text-olive-600">Welcome to VAYORA</p>
-          <h2 className="text-4xl text-forest-900 sm:text-[3.25rem]">
-            Wayanad, at the pace it was meant to be seen.
-          </h2>
-          <div className="mt-7 space-y-5 text-base text-charcoal-600 sm:text-lg">
-            <p>
-              Mist over the hills in the morning. Tea and coffee growing on the slopes. Forest that still
-              belongs to elephants. Wayanad is one of Kerala&rsquo;s most beautiful places to slow down.
-            </p>
-            <p>
-              VAYORA brings together resort stays, curated tour packages and local experiences across
-              the district – so planning your time here is simple, clear and personal.
-            </p>
-          </div>
-          <div className="mt-9">
-            <TextLink href="/about">About VAYORA</TextLink>
-          </div>
+      <Container wide>
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading
+            eyebrow="Tour packages"
+            title="Wayanad, planned for you."
+            intro="Start from a package and we tailor it to your dates, group and budget. Stays, transfers and experiences in one price."
+          />
+          <TextLink href="/packages">See all packages and itineraries</TextLink>
         </div>
-        <div className="relative aspect-[4/5] overflow-hidden bg-beige-100 sm:aspect-[5/4] lg:aspect-[4/5]">
-          <LandscapeArt palette="forest" />
+
+        <p className="kicker mt-16 text-earth-600">Honeymoon collection</p>
+        <div className="mt-6 grid gap-x-8 gap-y-14 md:grid-cols-3">
+          {honeymoonPackages.map((p, i) => (
+            <Link key={p.slug} href={`/packages#${p.slug}`} className="group block">
+              <div className="relative">
+                <Parallax className="aspect-[4/5] bg-beige-100" strength={10}>
+                  <Photo
+                    photo={p.photo}
+                    sizes="(min-width: 768px) 30vw, 100vw"
+                    className="transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+                  />
+                </Parallax>
+                {i === 1 && (
+                  <span className="absolute left-4 top-4 bg-ivory px-3 py-1.5 text-xs font-medium text-forest-900">Most booked</span>
+                )}
+              </div>
+              <p className="mt-6 text-sm text-charcoal-600">{p.nights}</p>
+              <h3 className="mt-1 text-[2.25rem] leading-tight text-forest-900 transition-colors group-hover:text-olive-600">{p.title}</h3>
+              <p className="kicker mt-1 text-olive-600">{p.tagline}</p>
+              <div className="mt-5 flex items-end justify-between gap-4 border-t border-beige-300 pt-4">
+                <p className="text-sm text-charcoal-600">
+                  From <span className="font-display text-[1.75rem] font-semibold text-forest-900">{formatINR(p.priceFrom)}</span>
+                  <span className="block text-xs">per couple</span>
+                </p>
+                <span className="link-underline pb-0.5 text-sm font-medium text-forest-900">View itinerary</span>
+              </div>
+            </Link>
+          ))}
         </div>
+
+        <p className="kicker mt-24 text-earth-600">More ways to travel</p>
+        <ul className="mt-6 border-t border-beige-300">
+          {packages.map((item) => (
+            <li key={item.slug} className="grid gap-4 border-b border-beige-300 py-8 md:grid-cols-[minmax(0,1fr)_9rem_auto] md:items-center md:gap-10">
+              <div>
+                <h3 className="text-[2.25rem] leading-tight text-forest-900">
+                  <Link href={`/packages#${item.slug}`} className="hover:text-olive-600">{item.title}</Link>
+                </h3>
+                <p className="mt-2 max-w-xl text-sm text-charcoal-600">{item.text}</p>
+              </div>
+              <p className="kicker text-earth-600">{item.duration}</p>
+              <ButtonLink href={`/packages?topic=${encodeURIComponent(quoteTopic(item.title))}#enquire`} variant="outline">
+                Get a quote
+              </ButtonLink>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );
@@ -57,17 +98,17 @@ export function FeaturedResorts({ result }: { result: ServiceResult<ResortListIt
   const featured = result.data.filter((r) => r.is_featured);
   const shown = (featured.length > 0 ? featured : result.data).slice(0, 3);
   return (
-    <section className="bg-beige-100 py-24 sm:py-28">
+    <section className="bg-beige-100 py-28 sm:py-36">
       <Container wide>
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             eyebrow="Featured stays"
-            title="A collection of places worth the journey."
+            title="Places worth the drive up the ghat."
             intro="Resorts and retreats across Wayanad, each with its own character."
           />
-          <TextLink href="/resorts">View all resorts</TextLink>
+          <TextLink href="/resorts">See all resorts</TextLink>
         </div>
-        <div className="mt-14">
+        <div className="mt-16">
           {!result.configured || result.error ? (
             <DatabaseNotice error={result.error} />
           ) : shown.length === 0 ? (
@@ -87,65 +128,73 @@ export function FeaturedResorts({ result }: { result: ServiceResult<ResortListIt
   );
 }
 
-/* 4 ─ Browse by accommodation type */
+/* 4 ─ Browse by accommodation type, written as a sentence of links */
 export function AccommodationTypes() {
+  const last = accommodationTypes.length - 1;
   return (
-    <section className="py-24 sm:py-28">
+    <section className="py-28 sm:py-36">
       <Container wide>
-        <SectionHeading
-          eyebrow="Ways to stay"
-          title="Browse by accommodation type."
-          intro="From a cabin for two to a whole villa for the family."
-        />
-        <ul className="mt-12 grid border-l border-t border-beige-200 sm:grid-cols-2 lg:grid-cols-4">
-          {accommodationTypes.map((type) => (
-            <li key={type.category} className="border-b border-r border-beige-200">
+        <p className="kicker text-olive-600">Ways to stay</p>
+        <p className="mt-6 max-w-6xl font-display text-[clamp(2rem,4.8vw,4.5rem)] leading-[1.15] tracking-[-0.015em] text-charcoal-400">
+          Stay in{" "}
+          {accommodationTypes.map((type, i) => (
+            <span key={type.category}>
+              {i === last && "or "}
               <Link
                 href={`/resorts?category=${type.category}`}
-                className="group flex h-full flex-col justify-between gap-10 p-7 transition-colors hover:bg-forest-900 hover:text-ivory"
+                title={type.text}
+                className="link-underline text-forest-900 transition-colors hover:text-olive-600"
               >
-                <div>
-                  <h3 className="text-[1.75rem] text-forest-900 transition-colors group-hover:text-ivory">{type.title}</h3>
-                  <p className="mt-2 text-sm text-charcoal-600 transition-colors group-hover:text-ivory/75">{type.text}</p>
-                </div>
-                <ArrowRight className="h-5 w-5 text-olive-600 transition-all group-hover:translate-x-1 group-hover:text-olive-300" />
+                {midSentence(type.title)}
               </Link>
-            </li>
+              {i < last - 1 ? ", " : i === last - 1 ? " " : "."}
+            </span>
           ))}
-        </ul>
+        </p>
+        <p className="mt-10 max-w-lg text-base text-charcoal-600">
+          From a cabin for two to a whole villa for the family. Each listing shows its rooms, what is included and an
+          estimate for your dates.
+        </p>
       </Container>
     </section>
   );
 }
 
-/* 5 ─ Experiences */
+/* 5 ─ Experiences: three staggered columns on wide screens */
 export function Experiences() {
   return (
-    <section className="bg-forest-900 py-24 text-ivory sm:py-28">
+    <section className="bg-forest-900 py-28 text-ivory sm:py-36">
       <Container wide>
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
             tone="light"
             eyebrow="Experiences"
             title="The Wayanad you came to find."
-            intro="Things to do that are rooted in the land – arranged alongside your stay."
+            intro="Things to do that are rooted in the land, arranged alongside your stay."
           />
-          <Link
-            href="/experiences"
-            className="inline-flex items-center gap-2 border-b border-ivory/60 pb-1 text-sm font-medium tracking-wide text-ivory hover:border-ivory"
-          >
-            All experiences <ArrowRight />
-          </Link>
+          <TextLink href="/experiences" light>All experiences</TextLink>
         </div>
-        <div className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-20 grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-24">
           {experiences.map((item, i) => (
-            <article key={item.title}>
-              <div className="aspect-[3/2] overflow-hidden bg-forest-800">
-                <LandscapeArt palette={item.palette} flip={i % 2 === 1} />
+            <Link
+              key={item.slug}
+              href={`/experiences#${item.slug}`}
+              className={`group block ${i % 3 === 1 ? "lg:translate-y-24" : ""}`}
+            >
+              <Parallax className="aspect-[4/5] bg-forest-800" strength={10}>
+                <Photo
+                  photo={item.photo}
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+                  className="transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+                />
+              </Parallax>
+              <div className="mt-6 flex items-baseline justify-between gap-4">
+                <h3 className="text-[2rem] leading-tight">{item.title}</h3>
+                <span className="shrink-0 text-xs text-ivory/60">{item.duration}</span>
               </div>
-              <h3 className="mt-6 text-[1.75rem]">{item.title}</h3>
-              <p className="mt-2 text-sm text-ivory/75">{item.text}</p>
-            </article>
+              <p className="kicker mt-1 text-olive-300">{item.tagline}</p>
+              <p className="mt-3 max-w-sm text-sm text-ivory/70">{item.text}</p>
+            </Link>
           ))}
         </div>
       </Container>
@@ -153,86 +202,33 @@ export function Experiences() {
   );
 }
 
-/* 6 ─ Tour packages */
-export function Packages() {
-  return (
-    <section className="py-24 sm:py-28">
-      <Container wide className="grid gap-14 lg:grid-cols-[0.9fr_1.4fr]">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <SectionHeading
-            eyebrow="Tour packages"
-            title="Curated journeys, shaped around you."
-            intro="Every package is tailored to your dates, group and budget. Tell us how you like to travel and we will share an itinerary and a price."
-          />
-          <div className="mt-9">
-            <ButtonLink href="/packages">Explore Tour Packages</ButtonLink>
-          </div>
-        </div>
-        <ol className="border-t border-beige-300">
-          {packages.map((item, i) => (
-            <li key={item.title} className="grid gap-3 border-b border-beige-300 py-8 sm:grid-cols-[4rem_1fr_auto] sm:gap-6">
-              <span className="font-display text-3xl text-olive-500">0{i + 1}</span>
-              <div>
-                <h3 className="text-3xl text-forest-900">{item.title}</h3>
-                <p className="mt-2 max-w-lg text-sm text-charcoal-600">{item.text}</p>
-              </div>
-              <span className="eyebrow self-start pt-2 text-earth-600">{item.duration}</span>
-            </li>
-          ))}
-        </ol>
-      </Container>
-    </section>
-  );
-}
-
-/* 7 ─ Destinations */
+/* 7 ─ Destinations: the one pinned, sideways-scrolling moment on the page */
 export function Destinations() {
   return (
-    <section className="bg-beige-100 py-24 sm:py-28">
-      <Container wide>
-        <SectionHeading
-          eyebrow="Explore Wayanad"
-          title="Places that define these hills."
-          intro="Peaks, caves, lakes and forest – all within a day's reach of our stays."
-        />
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {destinations.map((place, i) => (
-            <article key={place.title} className="relative aspect-[4/5] overflow-hidden bg-forest-800 text-ivory sm:aspect-[4/5]">
-              <div className="absolute inset-0">
-                <LandscapeArt palette={place.palette} flip={i % 3 === 1} />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/20 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-7">
-                <p className="eyebrow text-ivory/75">{place.area}</p>
-                <h3 className="mt-2 text-3xl">{place.title}</h3>
-                <p className="mt-2 text-sm text-ivory/80">{place.text}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="mt-8 max-w-2xl text-sm text-charcoal-600">{destinationsNote}</p>
-      </Container>
-    </section>
-  );
-}
-
-/* 8 ─ Why choose us */
-export function WhyChoose() {
-  return (
-    <section className="py-24 sm:py-28">
-      <Container wide>
-        <SectionHeading eyebrow="Why VAYORA" title="Travel planned with care." />
-        <dl className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {reasons.map((reason, i) => (
-            <div key={reason.title} className="border-t border-forest-800 pt-6">
-              <span className="font-display text-xl text-olive-600">0{i + 1}</span>
-              <dt className="mt-3 font-display text-2xl text-forest-900">{reason.title}</dt>
-              <dd className="mt-3 text-sm text-charcoal-600">{reason.text}</dd>
-            </div>
-          ))}
-        </dl>
-      </Container>
-    </section>
+    <HorizontalGallery
+      className="bg-beige-100 py-28 sm:py-32"
+      header={
+        <Container wide className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <SectionHeading eyebrow="Explore Wayanad" title="Places that define these hills." />
+          <p className="max-w-sm text-sm text-charcoal-600">{destinationsNote}</p>
+        </Container>
+      }
+    >
+      {destinations.map((place) => (
+        <article
+          key={place.title}
+          className="relative aspect-[3/4] w-[78vw] shrink-0 snap-start overflow-hidden bg-forest-800 text-ivory sm:w-[46vw] lg:aspect-[4/5] lg:w-[30vw]"
+        >
+          <Photo photo={place.photo} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 78vw" />
+          <div className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/10 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+            <p className="kicker text-ivory/80">{place.area}</p>
+            <h3 className="mt-1 text-[2.25rem] leading-tight">{place.title}</h3>
+            <p className="mt-2 max-w-xs text-sm text-ivory/80">{place.text}</p>
+          </div>
+        </article>
+      ))}
+    </HorizontalGallery>
   );
 }
 
@@ -240,17 +236,17 @@ export function WhyChoose() {
 export function Testimonials({ items }: { items: TestimonialRow[] }) {
   if (items.length === 0) return null;
   return (
-    <section className="bg-olive-100 py-24 sm:py-28">
+    <section className="bg-olive-100 py-28 sm:py-36">
       <Container wide>
         <SectionHeading eyebrow="Guest stories" title="In the words of our guests." />
-        <div className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-12 md:grid-cols-2 lg:grid-cols-3">
           {items.map((t) => (
-            <figure key={t.id} className="border-t border-olive-600 pt-7">
-              <blockquote className="font-display text-2xl leading-snug text-forest-900">&ldquo;{t.quote}&rdquo;</blockquote>
-              <figcaption className="mt-5 text-sm text-charcoal-600">
+            <figure key={t.id} className="border-t border-olive-600 pt-8">
+              <blockquote className="font-display text-[1.75rem] leading-snug text-forest-900">&ldquo;{t.quote}&rdquo;</blockquote>
+              <figcaption className="mt-6 text-sm text-charcoal-600">
                 {t.customer_name}
                 {t.customer_place ? `, ${t.customer_place}` : ""}
-                <span className="ml-2 text-olive-700">· Verified guest</span>
+                <span className="block text-olive-700">Verified guest</span>
               </figcaption>
             </figure>
           ))}
@@ -263,28 +259,27 @@ export function Testimonials({ items }: { items: TestimonialRow[] }) {
 /* 10 ─ Contact and enquiry */
 export function ContactSection({ whatsappHref }: { whatsappHref: string | null }) {
   return (
-    <section id="enquire" className="bg-forest-900 py-24 text-ivory sm:py-28">
-      <Container className="grid gap-14 lg:grid-cols-[1fr_1.1fr]">
-        <div>
+    <section id="enquire" className="scroll-mt-16 bg-beige-100 py-28 sm:py-36">
+      <Container wide className="grid gap-16 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-5">
           <SectionHeading
-            tone="light"
             eyebrow="Plan your trip"
-            title="Tell us what you have in mind."
-            intro="Share your dates, group size and the kind of stay you are looking for. Our team will reply with options and availability."
+            title="Get a free quote for your trip."
+            intro="Share your dates, group size and budget. We reply with a package or stay that fits, and a clear price."
           />
-          <ul className="mt-9 space-y-3 text-sm text-ivory/80">
-            <li>We reply personally – usually on WhatsApp.</li>
+          <ul className="mt-10 space-y-3 border-l border-olive-300 pl-5 text-sm text-charcoal-600">
+            <li>We reply personally, usually on WhatsApp.</li>
             <li>No payment is taken on this website.</li>
-            <li>A booking is confirmed only after we verify availability with the property.</li>
+            <li>A booking is confirmed only after we check availability with the property.</li>
           </ul>
           {whatsappHref && (
-            <div className="mt-9">
-              <ButtonLink href={whatsappHref} variant="ghost-light" external>Chat on WhatsApp</ButtonLink>
+            <div className="mt-10">
+              <ButtonLink href={whatsappHref} variant="outline" external>Chat on WhatsApp</ButtonLink>
             </div>
           )}
         </div>
-        <div className="bg-ivory p-7 text-charcoal sm:p-9">
-          <GeneralEnquiryForm />
+        <div className="bg-ivory-50 p-7 text-charcoal shadow-[0_1px_0_var(--color-beige-300)] sm:p-10 lg:col-span-6 lg:col-start-7">
+          <GeneralEnquiryForm heading="Get a free quote" submitLabel="Send quote request" />
         </div>
       </Container>
     </section>

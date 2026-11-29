@@ -366,7 +366,7 @@ async function sqlChecks(db) {
     const consistency = (await db.q(`select
       (select count(*)::int from public.resorts r where r.status = 'published' and not exists (select 1 from public.room_types rt where rt.resort_id = r.id and rt.status = 'active')) as published_without_rooms,
       (select count(*)::int from public.room_types where pricing_model = 'per_person' and extra_guest_price is not null) as per_person_with_extra_price,
-      (select count(*)::int from public.resort_media m join public.resorts r on r.id = m.resort_id where split_part(m.storage_path, '/', 1) <> r.resort_code) as media_in_wrong_folder,
+      (select count(*)::int from public.resort_media m join public.resorts r on r.id = m.resort_id where m.storage_path not like '/%' and split_part(m.storage_path, '/', 1) <> r.resort_code) as media_in_wrong_folder,
       (select count(*)::int from public.resorts) as resorts,
       (select count(*)::int from public.amenities where is_filterable) as filter_amenities`))[0];
     consistency.published_without_rooms === 0 && consistency.media_in_wrong_folder === 0 && consistency.filter_amenities === 7

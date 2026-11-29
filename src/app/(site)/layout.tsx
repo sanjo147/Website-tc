@@ -1,5 +1,6 @@
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { whatsappChatUrl } from "@/lib/whatsapp/message";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -14,7 +15,11 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </a>
       <Header whatsappHref={whatsappHref} />
       <main id="main" className="flex-1">{children}</main>
-      <Footer whatsappHref={whatsappHref} />
+      {/* bottom padding on small screens keeps the footer clear of the fixed booking bar */}
+      <div className="pb-[4.75rem] lg:pb-0 bg-forest-950">
+        <Footer whatsappHref={whatsappHref} />
+      </div>
+      <MobileActionBar whatsappHref={whatsappHref} />
     </>
   );
 }

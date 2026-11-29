@@ -54,6 +54,16 @@ export function Header({ whatsappHref }: { whatsappHref: string | null }) {
         </nav>
 
         <div className="flex items-center gap-1">
+          <Link
+            href="/contact#enquiry"
+            className={`mr-2 hidden min-h-10 items-center border px-4 text-sm tracking-wide transition-colors sm:inline-flex ${
+              overHero
+                ? "border-ivory/60 hover:bg-ivory hover:text-forest-900"
+                : "border-forest-800 hover:bg-forest-800 hover:text-ivory"
+            }`}
+          >
+            Get a free quote
+          </Link>
           <a
             href={contactHref}
             {...(whatsappHref ? { target: "_blank", rel: "noopener noreferrer" } : {})}

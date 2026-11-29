@@ -58,6 +58,11 @@ export function Footer({ whatsappHref }: { whatsappHref: string | null }) {
           </ul>
         </div>
       </Container>
+      <div aria-hidden="true" className="overflow-hidden">
+        <p className="mx-auto max-w-7xl translate-y-[0.18em] px-5 text-center font-display text-[21vw] font-medium leading-[0.8] tracking-[0.04em] text-ivory/[0.07] sm:px-8 xl:text-[17rem]">
+          VAYORA
+        </p>
+      </div>
       <div className="border-t border-ivory/10">
         <Container wide className="flex flex-col gap-2 py-6 text-xs text-ivory/55 sm:flex-row sm:justify-between">
           <p>© {year} {siteConfig.name}. All rights reserved.</p>

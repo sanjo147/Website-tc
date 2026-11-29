@@ -26,7 +26,10 @@ const EXTENSIONS: Record<string, string> = {
 
 /** Public URL of a file in the resort-media bucket. */
 export function mediaUrl(storagePath: string | null | undefined): string | null {
-  if (!storagePath || !supabaseUrl) return null;
+  if (!storagePath) return null;
+  // paths starting with "/" are files in the website's public folder (used by the demo listings)
+  if (storagePath.startsWith("/")) return storagePath;
+  if (!supabaseUrl) return null;
   const encoded = storagePath.split("/").map(encodeURIComponent).join("/");
   return `${supabaseUrl}/storage/v1/object/public/${STORAGE_BUCKET}/${encoded}`;
 }

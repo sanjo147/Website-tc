@@ -9,9 +9,17 @@ import { EnquiryConfirmation } from "./EnquiryConfirmation";
 
 const empty = { fullName: "", phone: "", email: "", message: "" };
 
-export function GeneralEnquiryForm() {
+export function GeneralEnquiryForm({
+  initialMessage = "",
+  heading = "Send an enquiry",
+  submitLabel = "Send enquiry",
+}: {
+  initialMessage?: string;
+  heading?: string;
+  submitLabel?: string;
+}) {
   const [state, action, pending] = useActionState(submitGeneralEnquiry, initialEnquiryState);
-  const [values, setValues] = useState(empty);
+  const [values, setValues] = useState({ ...empty, message: initialMessage });
   const [dismissed, setDismissed] = useState<string | null>(null);
   const errors = state.status === "error" ? (state.fieldErrors ?? {}) : {};
   const set = (key: keyof typeof empty) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -32,7 +40,7 @@ export function GeneralEnquiryForm() {
 
   return (
     <form action={action} noValidate className="relative space-y-5">
-      <h3 className="text-3xl text-forest-900">Send an enquiry</h3>
+      <h3 className="text-3xl text-forest-900">{heading}</h3>
       <Honeypot />
       <Field label="Your name" name="fullName" error={errors.fullName}>
         <input {...fieldProps("fullName", errors.fullName)} className="field-input" autoComplete="name" value={values.fullName} onChange={set("fullName")} />
@@ -52,7 +60,7 @@ export function GeneralEnquiryForm() {
         <p role="alert" className="border-l-2 border-danger pl-3 text-sm text-danger">{state.message}</p>
       )}
       <button type="submit" disabled={pending} className={buttonClass("primary", "md", "w-full")}>
-        {pending ? "Sending…" : "Send enquiry"}
+        {pending ? "Sending…" : submitLabel}
       </button>
       <p className="text-xs text-charcoal-400">
         We use your details only to reply to this enquiry.

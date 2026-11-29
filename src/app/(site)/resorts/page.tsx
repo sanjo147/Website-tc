@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { ResortCard } from "@/components/resorts/ResortCard";
-import { PRICE_BANDS, ResortFilters } from "@/components/resorts/ResortFilters";
+import { ResortFilters } from "@/components/resorts/ResortFilters";
+import { PRICE_BANDS } from "@/lib/price-bands";
 import { ButtonLink } from "@/components/shared/Button";
 import { Container } from "@/components/shared/Container";
 import { DatabaseNotice, Notice } from "@/components/shared/Notice";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { Promises } from "@/components/shared/Promises";
+import { SectionHeading } from "@/components/shared/SectionHeading";
+import { honeymoonPackages } from "@/content/site";
+import { formatINR } from "@/lib/format";
 import { ROOM_CATEGORIES } from "@/lib/validations/room";
 import { applyResortFilters, listFilterAmenities, listPublishedResorts } from "@/services/resort-service";
 import type { RoomCategory } from "@/types/database";
@@ -54,10 +59,11 @@ export default async function ResortsPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHeader
-        eyebrow="Our resorts"
-        title="Find Your Perfect Stay in Wayanad."
-        intro="Cottages, cabins, villas and more – choose a place, pick your accommodation and send us an enquiry."
+        eyebrow="Resorts in Wayanad"
+        title="Choose your stay. We confirm it for you."
+        intro="Cottages, cabins, treehouses and villas across Wayanad. Pick a room, see an estimate for your dates and send a booking request in a minute."
       />
+      <Promises />
       <section className="py-12 sm:py-16">
         <Container wide>
           {!result.configured || result.error ? (
@@ -105,6 +111,34 @@ export default async function ResortsPage({ searchParams }: { searchParams: Prom
               )}
             </>
           )}
+        </Container>
+      </section>
+
+      {/* help choosing, and the package alternative */}
+      <section className="bg-forest-900 py-24 text-ivory sm:py-28">
+        <Container wide className="grid gap-14 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <SectionHeading
+              tone="light"
+              eyebrow="Not sure which stay?"
+              title="Tell us your dates. We suggest the right place."
+              intro="Share your group, budget and the kind of place you like, and we reply with stays that are actually available."
+            />
+            <div className="mt-9">
+              <ButtonLink href="/contact#enquiry" variant="light">Help me choose a stay</ButtonLink>
+            </div>
+          </div>
+          <div className="border-t border-ivory/20 pt-10 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0">
+            <SectionHeading
+              tone="light"
+              eyebrow="Want it all arranged?"
+              title="Stay, transfers and experiences in one package."
+              intro={`Honeymoons from ${formatINR(Math.min(...honeymoonPackages.map((p) => p.priceFrom)))} per couple, plus family, weekend and group packages.`}
+            />
+            <div className="mt-9">
+              <ButtonLink href="/packages" variant="ghost-light">See tour packages</ButtonLink>
+            </div>
+          </div>
         </Container>
       </section>
     </>

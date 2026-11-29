@@ -12,7 +12,7 @@ export default async function AdminPanelLayout({ children }: { children: React.R
     <div className="flex min-h-svh flex-col bg-ivory lg:flex-row">
       <aside className="bg-forest-900 p-4 text-ivory lg:w-60 lg:shrink-0 lg:p-5">
         <div className="flex items-center justify-between lg:block">
-          <Link href="/admin/dashboard" className="font-display text-2xl font-semibold tracking-[0.18em]">TRIKOR</Link>
+          <Link href="/admin/dashboard" className="font-display text-2xl font-semibold tracking-[0.18em]">VAYORA</Link>
           <p className="text-xs text-ivory/60 lg:mt-1">Admin</p>
         </div>
         <div className="mt-4 lg:mt-8">

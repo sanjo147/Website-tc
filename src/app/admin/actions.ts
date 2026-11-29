@@ -61,6 +61,12 @@ export async function signIn(_prev: AdminFormState, formData: FormData): Promise
   if (!sb) return { ok: false, message: "Supabase is not configured yet. See README.md." };
 
   const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error?.code === "email_not_confirmed") {
+    return { ok: false, message: "This user's email is not confirmed yet. In Supabase, open Authentication > Users, and confirm the user (or recreate it with Auto Confirm ticked).", values: { email } };
+  }
+  if (error && error.status && error.status >= 500) {
+    return { ok: false, message: "Supabase could not be reached just now. Try again in a moment.", values: { email } };
+  }
   if (error || !data.user) return { ok: false, message: "Incorrect email or password.", values: { email } };
 
   const { data: admin } = await sb

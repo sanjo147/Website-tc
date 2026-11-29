@@ -32,8 +32,8 @@ export function Header({ whatsappHref }: { whatsappHref: string | null }) {
     >
       <div className="mx-auto flex h-18 w-full max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" className="flex flex-col leading-none" aria-label={`${siteConfig.name} – home`}>
-          <span className="font-display text-2xl font-semibold tracking-[0.18em]">TRIKOR</span>
-          <span className="mt-1 text-[0.5625rem] font-medium tracking-[0.46em] opacity-80">VENTURES</span>
+          <span className="font-display text-2xl font-semibold tracking-[0.18em]">VAYORA</span>
+          <span className="mt-1 text-[0.5625rem] font-medium tracking-[0.46em] opacity-80">WAYANAD</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
@@ -54,6 +54,16 @@ export function Header({ whatsappHref }: { whatsappHref: string | null }) {
         </nav>
 
         <div className="flex items-center gap-1">
+          <Link
+            href="/contact#enquiry"
+            className={`mr-2 hidden min-h-10 items-center border px-4 text-sm tracking-wide transition-colors sm:inline-flex ${
+              overHero
+                ? "border-ivory/60 hover:bg-ivory hover:text-forest-900"
+                : "border-forest-800 hover:bg-forest-800 hover:text-ivory"
+            }`}
+          >
+            Get a free quote
+          </Link>
           <a
             href={contactHref}
             {...(whatsappHref ? { target: "_blank", rel: "noopener noreferrer" } : {})}

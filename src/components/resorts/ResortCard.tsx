@@ -40,7 +40,7 @@ export function ResortCard({ resort, priority = false }: { resort: ResortListIte
         {categories.length > 0 && (
           <p className="mt-4 text-sm text-charcoal">
             <span className="text-charcoal-400">Stay in: </span>
-            {categories.join(" · ")}
+            {categories.join(", ")}
           </p>
         )}
 
@@ -66,8 +66,8 @@ export function ResortCard({ resort, priority = false }: { resort: ResortListIte
               <p className="text-sm text-charcoal-600">Price on enquiry</p>
             )}
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <ButtonLink href={href} variant="outline" size="sm" className="min-h-11">View Resort</ButtonLink>
-              <ButtonLink href={`${href}#booking`} size="sm" className="min-h-11">Check Availability</ButtonLink>
+              <ButtonLink href={href} variant="outline" size="sm" className="min-h-11">View details</ButtonLink>
+              <ButtonLink href={`${href}#booking`} size="sm" className="min-h-11">Check availability</ButtonLink>
             </div>
           </div>
         </div>

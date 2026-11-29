@@ -1,10 +1,13 @@
+import { RevealText } from "@/components/motion/RevealText";
+
 export function SectionHeading({
   eyebrow,
   title,
   intro,
   align = "left",
   tone = "dark",
-  as: Tag = "h2",
+  as = "h2",
+  size = "lg",
 }: {
   eyebrow?: string;
   title: string;
@@ -12,14 +15,18 @@ export function SectionHeading({
   align?: "left" | "center";
   tone?: "dark" | "light";
   as?: "h1" | "h2";
+  size?: "lg" | "xl";
 }) {
   const light = tone === "light";
+  const scale = size === "xl" ? "text-[clamp(2.75rem,6.5vw,6rem)] leading-[0.95]" : "text-[clamp(2.5rem,4.6vw,4.25rem)] leading-[1]";
   return (
-    <div className={`max-w-2xl ${align === "center" ? "mx-auto text-center" : ""}`}>
-      {eyebrow && <p className={`eyebrow mb-4 ${light ? "text-olive-300" : "text-olive-600"}`}>{eyebrow}</p>}
-      <Tag className={`text-4xl sm:text-5xl ${light ? "text-ivory" : "text-forest-900"}`}>{title}</Tag>
+    <div className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}>
+      {eyebrow && <p className={`kicker mb-4 ${light ? "text-olive-300" : "text-olive-600"}`}>{eyebrow}</p>}
+      <RevealText as={as} className={`${scale} tracking-[-0.015em] ${light ? "text-ivory" : "text-forest-900"}`}>
+        {title}
+      </RevealText>
       {intro && (
-        <p className={`mt-5 text-base sm:text-lg ${light ? "text-ivory/80" : "text-charcoal-600"}`}>{intro}</p>
+        <p className={`mt-6 max-w-xl text-base sm:text-lg ${light ? "text-ivory/75" : "text-charcoal-600"}`}>{intro}</p>
       )}
     </div>
   );

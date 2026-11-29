@@ -7,7 +7,10 @@ import { Container } from "@/components/shared/Container";
 import { CheckIcon, PinIcon } from "@/components/shared/Icons";
 import { MediaImage } from "@/components/shared/MediaImage";
 import { DatabaseNotice } from "@/components/shared/Notice";
-import { PROPERTY_TYPE_LABELS, formatTime, todayInIST } from "@/lib/format";
+import { SectionHeading } from "@/components/shared/SectionHeading";
+import { quoteTopic } from "@/content/site";
+import { PRICING_MODEL_LABELS, PROPERTY_TYPE_LABELS, formatINR, formatTime, todayInIST } from "@/lib/format";
+import { buildWhatsAppUrl } from "@/lib/whatsapp/message";
 import { mediaUrl } from "@/services/media-service";
 import { getResortBySlug } from "@/services/resort-service";
 
@@ -63,6 +66,9 @@ export default async function ResortPage({ params }: Props) {
     .filter((g) => g.items.length > 0);
   const activities = lines(resort.activities);
   const policies = lines(resort.policies);
+  const cheapest = [...resort.rooms].sort((a, b) => a.base_price - b.base_price)[0];
+  const whatsapp = buildWhatsAppUrl(`Hello, I'd like to check availability at ${resort.display_name} (${resort.location}).`);
+  const packageQuote = `/packages?topic=${encodeURIComponent(quoteTopic(`a package with a stay at ${resort.display_name}`))}#enquire`;
 
   return (
     <>
@@ -81,6 +87,20 @@ export default async function ResortPage({ params }: Props) {
           <p className="mt-4 flex items-center gap-2 text-ivory/90">
             <PinIcon className="h-5 w-5" /> {resort.location}, Wayanad
           </p>
+          <div className="mt-9 flex flex-col gap-6 border-t border-ivory/25 pt-7 sm:flex-row sm:items-end sm:justify-between">
+            {cheapest ? (
+              <p className="text-sm text-ivory/80">
+                From <span className="font-display text-4xl font-semibold text-ivory">{formatINR(cheapest.base_price)}</span>{" "}
+                {PRICING_MODEL_LABELS[cheapest.pricing_model]}
+              </p>
+            ) : (
+              <p className="text-sm text-ivory/80">Price on request</p>
+            )}
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="#booking" variant="light">Check availability</ButtonLink>
+              {whatsapp && <ButtonLink href={whatsapp} variant="ghost-light" external>Ask on WhatsApp</ButtonLink>}
+            </div>
+          </div>
         </Container>
       </section>
 
@@ -220,6 +240,24 @@ export default async function ResortPage({ params }: Props) {
           </ResortBooking>
         </div>
       </Container>
+
+      {/* upsell: turn the stay into a package */}
+      <section className="bg-forest-900 py-24 text-ivory sm:py-28">
+        <Container wide className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
+          <div className="lg:col-span-7">
+            <SectionHeading
+              tone="light"
+              eyebrow="Make it a package"
+              title={`Add transfers and experiences to your stay at ${resort.display_name}.`}
+              intro="Plantation walks, waterfall trails, wildlife drives and a car for the trip. We put it together with your stay and send one clear price."
+            />
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
+            <ButtonLink href={packageQuote} variant="light">Get a package quote</ButtonLink>
+            <ButtonLink href="/packages" variant="ghost-light">See tour packages</ButtonLink>
+          </div>
+        </Container>
+      </section>
     </>
   );
 }
